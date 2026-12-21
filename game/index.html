@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>SKYLINE DUSK — Chase Flight</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:#070b1e;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#eaf2ff;user-select:none;-webkit-user-select:none;touch-action:none}
+  #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(1200px 700px at 50% 18%,#1a2c66 0%,#070b1e 68%)}
+  canvas{display:block;border-radius:14px;box-shadow:0 24px 80px rgba(0,0,0,.65),0 0 0 1px rgba(120,180,255,.28),0 0 64px rgba(64,140,255,.2)}
+  #overlay{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;z-index:6;text-align:center;padding:20px;background:rgba(5,8,24,.38)}
+  #overlay.hidden{display:none}
+  h1{font-size:clamp(40px,7.4vw,76px);letter-spacing:.2em;font-weight:800;background:linear-gradient(180deg,#fff,#9fd0ff 52%,#3d7bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{letter-spacing:.46em;font-size:clamp(11px,1.6vw,14px);color:#ffd76a;text-transform:uppercase}
+  .how{color:#e6f0ff;font-size:15px;line-height:1.8;max-width:620px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  .how kbd{background:#16265c;border:1px solid #3d5fa8;border-bottom-width:3px;border-radius:6px;padding:1px 8px;font-family:inherit;font-size:13px}
+  button{pointer-events:auto;cursor:pointer;border:none;border-radius:999px;padding:14px 46px;font-size:17px;font-weight:700;letter-spacing:.14em;color:#08122e;background:linear-gradient(180deg,#ffe28a,#ffb52e);box-shadow:0 10px 30px rgba(255,181,46,.38);transition:transform .12s}
+  button:hover{transform:translateY(-2px) scale(1.03)}
+  #finalScore{font-size:22px;color:#ffd76a;letter-spacing:.1em;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+  #mute{position:fixed;right:16px;bottom:16px;z-index:7;padding:9px 18px;font-size:13px;background:rgba(10,18,44,.82);color:#cfe2ff;border:1px solid rgba(130,190,255,.4);box-shadow:none}
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="960" height="540"></canvas></div>
+<div id="overlay">
+  <div class="sub">Chase Flight at Dusk</div>
+  <h1>SKYLINE DUSK</h1>
+  <div id="finalScore"></div>
+  <p class="how">Thread the golden target rings over the valley, keep clear of the lit towers,
+  and watch fuel and hull on the instrument panel. Rings refill fuel and build your streak.<br>
+  <kbd>&larr;</kbd><kbd>&rarr;</kbd> bank &amp; turn &nbsp;&middot;&nbsp; <kbd>&uarr;</kbd><kbd>&darr;</kbd> pitch &nbsp;&middot;&nbsp;
+  <kbd>Shift</kbd> boost &nbsp;&middot;&nbsp; <kbd>Space</kbd> brake &nbsp;&middot;&nbsp; mouse / touch drag steers</p>
+  <button id="startBtn">TAKE OFF</button>
+</div>
+<button id="mute">SOUND ON</button>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
